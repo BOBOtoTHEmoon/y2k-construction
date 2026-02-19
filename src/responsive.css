@@ -1,0 +1,161 @@
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fadeup  { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.animate-fadein  { opacity: 0; animation: fadeIn 0.7s ease forwards; }
+.animate-fadeleft { opacity: 0; animation: fadeLeft 0.7s ease forwards; }
+
+/* ===== HAMBURGER — hidden on desktop ===== */
+.hamburger { display: none !important; }
+
+/* ===== HOVER TRANSITIONS ===== */
+a, button { transition: all 0.25s ease; }
+
+/* ===== TABLET (max 1024px) ===== */
+@media (max-width: 1024px) {
+  .hero-left { padding: 60px 40px 40px 40px !important; }
+  .cta-inner { padding: 0 40px !important; }
+}
+
+/* ===== MOBILE (max 768px) ===== */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .nav-links { display: none !important; }
+  .nav-cta   { display: none !important; }
+  .nav-inner { padding: 0 16px !important; gap: 0 !important; }
+  .hamburger {
+    display: flex !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+  .nav-inner > a {
+    flex-shrink: 0 !important;
+    gap: 0px !important;
+  }
+  .nav-inner > a img {
+    height: 58px !important;
+    width: 58px !important;
+  }
+
+  /* Hero */
+  .hero-right-img { display: none !important; }
+  .hero-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: unset !important;
+  }
+  .hero-left {
+    padding: 48px 24px 40px !important;
+    min-height: calc(100vh - 68px) !important;
+  }
+  .hero-btns {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+  .hero-btns a,
+  .hero-btns button {
+    flex: 1 !important;
+    min-width: 140px !important;
+    justify-content: center !important;
+  }
+  .hero-stats {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    justify-content: space-between !important;
+  }
+  .hero-stats > div { flex: 1 !important; }
+  .hero-stats > div > div:first-child { font-size: 20px !important; }
+  .hero-card { display: none !important; }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    padding: 60px 24px !important;
+  }
+
+  /* Services 2x2 with dividing lines */
+.services-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  border-left: 1px solid var(--border);
+}
+
+.services-grid > div {
+  border-bottom: 1px solid var(--border) !important;
+  border-right: 1px solid var(--border) !important;
+}
+  /* Projects */
+  .projects-split { grid-template-columns: 1fr !important; }
+  .projects-panel { padding: 40px 24px !important; }
+
+  /* Team 2x2 */
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+
+/* CTA */
+.cta-inner {
+  flex-direction: column !important;
+  padding: 48px 24px !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  gap: 24px !important;
+}
+.cta-btns {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+.cta-btns a,
+.cta-btns button {
+  flex: 1 !important;
+  justify-content: center !important;
+  min-width: 140px !important;
+}
+
+  /* Blog */
+  .blog-grid { grid-template-columns: 1fr !important; }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+    padding: 40px 24px 32px !important;
+  }
+  .footer-grid > div:nth-child(2) {
+    width: 100% !important;
+    align-items: center !important;
+  }
+  .footer-grid > div:nth-child(3) { grid-column: 1 / -1 !important; }
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 12px !important;
+    text-align: center !important;
+    padding: 20px 24px !important;
+  }
+
+  /* Modal */
+  .modal-form-row { grid-template-columns: 1fr !important; }
+}
+
+/* ===== SMALL MOBILE (max 480px) ===== */
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .team-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}

@@ -36,12 +36,12 @@ export default function CtaBanner() {
       </div>
 
       {/* Content */}
-      <div style={{
+      <div className="cta-inner" style={{
         position:'relative', zIndex:2,
         maxWidth:1200, margin:'0 auto', padding:'0 80px',
         display:'flex', justifyContent:'space-between', alignItems:'center', width:'100%', gap:40
       }}>
-        <div>
+        <div className="animate-fadeup" style={{animationDelay:'0s'}}>
           <h2 style={{
             fontFamily:'var(--font-h)', fontSize:'clamp(28px,4vw,52px)',
             fontWeight:800, color:'white', lineHeight:1.1, marginBottom:16
@@ -54,25 +54,28 @@ export default function CtaBanner() {
           </p>
         </div>
 
-<div style={{display:'flex', gap:16, flexShrink:0}}>
-  <a href="#services" style={{
-    display:'inline-flex', alignItems:'center', gap:8,
-    background:'var(--gold)', color:'var(--gdark)',
-    padding:'14px 28px', borderRadius:4,
-    fontFamily:'var(--font-h)', fontSize:14, fontWeight:700
-  }}>
-    View our services <span></span>
-  </a>
-  <button onClick={() => setModalOpen(true)} style={{
-    display:'inline-flex', alignItems:'center', gap:8,
-    background:'transparent', border:'2px solid var(--gold)',
-    color:'var(--gold)', cursor:'pointer',
-    padding:'14px 28px', borderRadius:4,
-    fontFamily:'var(--font-h)', fontSize:14, fontWeight:600
-  }}>
-    Request a free consultation
-  </button>
-</div>
+        <div className="cta-btns animate-fadeup" style={{
+          display:'flex', gap:16, flexShrink:0,
+          animationDelay:'0.15s'
+        }}>
+          <a href="#services" style={{
+            display:'inline-flex', alignItems:'center', gap:8,
+            background:'var(--gold)', color:'var(--gdark)',
+            padding:'14px 28px', borderRadius:4,
+            fontFamily:'var(--font-h)', fontSize:14, fontWeight:700
+          }}>
+            View our services <span></span>
+          </a>
+          <button onClick={() => setModalOpen(true)} style={{
+            display:'inline-flex', alignItems:'center', gap:8,
+            background:'transparent', border:'2px solid var(--gold)',
+            color:'var(--gold)', cursor:'pointer',
+            padding:'14px 28px', borderRadius:4,
+            fontFamily:'var(--font-h)', fontSize:14, fontWeight:600
+          }}>
+            Request a free consultation
+          </button>
+        </div>
       </div>
 
       {/* Modal */}
@@ -109,7 +112,7 @@ export default function CtaBanner() {
             </div>
 
             <div style={{display:'flex', flexDirection:'column', gap:16}}>
-              <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:16}}>
+              <div className="modal-form-row" style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:16}}>
                 <div>
                   <label style={{fontSize:11, fontWeight:600, letterSpacing:'0.06em', textTransform:'uppercase', color:'#666', display:'block', marginBottom:6}}>Full Name</label>
                   <input type="text" placeholder="e.g. Chidi Okeke" style={{
